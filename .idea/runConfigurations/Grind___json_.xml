@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Grind+ (json)" type="Application" factoryName="Application" folderName="Grind">
+  <configuration default="false" name="Grind+ (json)" type="Application" factoryName="Application" folderName="Plus">
     <option name="ALTERNATIVE_JRE_PATH" value="11" />
     <option name="MAIN_CLASS_NAME" value="org.oewntk.grind.yaml2plus.Grind" />
     <module name="yaml2plus" />
