@@ -7,6 +7,7 @@
 set -e
 
 pushd oewn-tool >/dev/null
-./run_nids.sh "$@"
+./run_nids_base_.sh "$@"
+./run_nids_plus.sh "$@"
 popd >/dev/null
 

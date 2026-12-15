@@ -30,4 +30,4 @@ oewn-towndb
 oewn-toyaml
 "
 
-echo $modules
+echo "$modules"

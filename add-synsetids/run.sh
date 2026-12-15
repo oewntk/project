@@ -2,15 +2,9 @@
 
 set -e
 
-R='\u001b[31m'
-G='\u001b[32m'
-B='\u001b[34m'
-Y='\u001b[33m'
-M='\u001b[35m'
-C='\u001b[36m'
-Z='\u001b[0m'
+source define_colors.sh
 
-source "../define_build.sh"
+source ../define_build.sh
 
 # generate nids
 pushd ../oewn-tool > /dev/null
@@ -25,10 +19,10 @@ for x in "" "-plus"; do
         DB="oewn${x}-${TAG}-sqlite-${BUILD}.sqlite"
         DBX="oewn${x}-${TAG}-sqlite-${BUILD}-synsetids.sqlite"
         ZIP_DBX="${DBX}.zip"
-        cp -L --remove-destination ${DIRSQL}/${DB} ${DIRSQL}/${DBX}
+        cp -L --remove-destination "${DIRSQL}"/"${DB}" "${DIRSQL}"/"${DBX}"
          
         NIDS="${DIST}/out${x}_nids/yaml/synsets.json"
-        python3 add_synsetids.py ${DIRSQL}/${DBX} ${NIDS}
+        python3 add_synsetids.py ${DIRSQL}/"${DBX}" "${NIDS}"
         
         pushd "${DIRSQL}" >/dev/null
         [ ! -e "${ZIP_DBX}" ] || rm "${ZIP_DBX}"

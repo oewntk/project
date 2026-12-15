@@ -6,23 +6,17 @@
 
 #set -e
 
-export R='\u001b[31m'
-export G='\u001b[32m'
-export B='\u001b[34m'
-export Y='\u001b[33m'
-export M='\u001b[35m'
-export C='\u001b[36m'
-export Z='\u001b[0m'
+source define_colors.sh
 
 source define_gits.sh
 
 for d in ${modules}; do 
 	m=${d#oewn-}
 	echo -e "${Y}${m}${Z}"
-	pushd "${d}" > /dev/null
+	pushd "${d}" > /dev/null || exit
 	l="git $*"
-	eval $l
-	popd > /dev/null
+	eval "$l"
+	popd > /dev/null || exit
 done
 
 # ${m} is instantiated as module name
