@@ -4,7 +4,7 @@
 # Copyright (c) 2024. Bernard Bou.
 #
 
-set -e
+set -Eeo pipefail
 
 source define_colors.sh
 

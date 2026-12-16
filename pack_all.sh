@@ -4,7 +4,7 @@
 # Copyright (c) 2024. Bernard Bou.
 #
 
-set -e
+set -Eeo pipefail
 
 ./pack.sh
 ./pack31.sh

@@ -17,7 +17,7 @@ source define_confirm.sh
 function switch_branch() {
 	GITDIR="${OEWN_FORK}"
 	local branch="$1"
-	echo -e "Switching to ${bR}${W}${branch}${Z} branch."
+	echo -e "Switching to ${bY}${K}${branch}${Z} branch."
         confirm_or_exit "Are you sure you want to use this branch"
        	pushd "$GITDIR" >/dev/null || exit
 	git checkout "$branch"
@@ -28,7 +28,7 @@ plus_branch="$1"
 base_branch="$2"
 
 from=initial
-from=nids_plus # TODO
+from=pack #TODO
 case "$from" in
         initial)
                 ;&
@@ -63,13 +63,13 @@ case "$from" in
 		popd >/dev/null || exit
 		;&
 
-        pack) ./pack_all.sh "$@"
+        pack) ./pack_all.sh
                 ;&
 
-        load_sqlite) ./load_sqlite.sh "$@"
+        load_sqlite) ./load_sqlite.sh
                 ;&
 
-        load_mysql) ./load_mysql.sh "$@"
+        load_mysql) ./load_mysql.sh
                 ;&
 
         end) 

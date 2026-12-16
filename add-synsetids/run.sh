@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -Eeo pipefail
 
 source define_colors.sh
 
@@ -13,7 +13,7 @@ pushd ../oewn-tool > /dev/null
 popd > /dev/null
 
 DIST=../dist/data
-for x in "" "-plus"; do
+for x in "-base" "-plus"; do
 
         DIRSQL="${DIST}"
         DB="oewn${x}-${TAG}-sqlite-${BUILD}.sqlite"
