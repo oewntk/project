@@ -12,21 +12,56 @@ on_err() {
 }
 trap on_err ERR
 
-from=$1
-[ "$#" -eq 0 ] || shift
-if [ -z "${from}" ]; then
-  from=initial
-fi
+source define_confirm.sh
 
+function switch_branch() {
+	GITDIR="${OEWN_FORK}"
+	local branch="$1"
+	echo -e "Switching to ${bR}${W}${branch}${Z} branch."
+        confirm_or_exit "Are you sure you want to use this branch"
+       	pushd "$GITDIR" >/dev/null || exit
+	git checkout "$branch"
+	popd >/dev/null || exit
+}
+
+plus_branch="$1"
+base_branch="$2"
+
+from=initial
+from=nids_plus # TODO
 case "$from" in
         initial)
                 ;&
                 
-        grind) ./grind_all.sh "$@"
+        grind_plus)
+        	echo -e "${Y}grind plus${Z}"
+        	switch_branch "$plus_branch"	
+        	pushd oewn-tool >/dev/null || exit
+		./run_grind_plus.sh
+		popd >/dev/null || exit
                 ;&
-                
-        nids)  ./nids_all.sh
+        grind_base) 
+        	echo -e "${Y}grind base${Z}"
+        	switch_branch "$base_branch"	
+        	pushd oewn-tool >/dev/null || exit
+		./run_grind_base.sh
+		popd >/dev/null || exit
                 ;&
+           
+        nids_plus)  
+		echo -e "${Y}nids plus${Z}"
+        	switch_branch "$plus_branch"	
+        	pushd oewn-tool >/dev/null || exit
+		./run_nids_plus.sh
+		popd >/dev/null || exit
+		;&
+        nids_base)  
+		echo -e "${Y}nids base${Z}"
+        	switch_branch "$base_branch"	
+        	pushd oewn-tool >/dev/null || exit
+		./run_nids_base.sh
+		popd >/dev/null || exit
+		;&
 
         pack) ./pack_all.sh "$@"
                 ;&
