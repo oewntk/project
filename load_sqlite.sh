@@ -10,9 +10,9 @@ source define_build.sh
 
 # O E W N
 
-pushd oewn-tool >/dev/null
+pushd oewn-tool >/dev/null || exit
 ./load_sqlite.sh
-popd >/dev/null
+popd >/dev/null || exit
 
 # W N 3 1
 
@@ -21,6 +21,8 @@ echo    # (optional) move to a new line
 echo -e "${Z}"
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo -e "${Y}sqlite31${Z}"
+    pushd oewn-tool >/dev/null || exit
     ./load31_sqlite.sh
+    popd >/dev/null || exit
 fi
 

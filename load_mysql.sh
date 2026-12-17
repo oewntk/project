@@ -10,9 +10,9 @@ source define_build.sh
 
 # O E W N
 
-pushd oewn-tool >/dev/null
+pushd oewn-tool >/dev/null || exit
 ./load_mysql.sh
-popd >/dev/null
+popd >/dev/null || exit
 
 # W N 3 1
 
@@ -21,5 +21,7 @@ echo    # (optional) move to a new line
 echo -e "${Z}"
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo -e "${Y}mysql31${Z}"
+    pushd oewn-tool >/dev/null || exit
     ./load31_mysql.sh
+    popd >/dev/null || exit
 fi
