@@ -17,8 +17,8 @@ popd >/dev/null || exit
 
 # W N 3 1
 
-confirm_or_exit "Are you sure you want to load ${TAG31} to Sqlite? " -n 1 -r
-
-pushd oewn-tool >/dev/null || exit
-./load31_sqlite.sh
-popd >/dev/null || exit
+if confirm "Are you sure you want to load ${TAG31} to Sqlite? "; then
+  pushd oewn-tool >/dev/null || exit
+  ./load31_sqlite.sh
+  popd >/dev/null || exit
+fi
