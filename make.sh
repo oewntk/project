@@ -86,7 +86,7 @@ case "$from" in
                 pushd oewn-tool >/dev/null || exit
                 ./pack_plus_all.sh
                 popd >/dev/null || exit
-                ;;
+                ;&
 
         load|load_sqlite) ./load_sqlite.sh
                 ;&
