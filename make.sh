@@ -28,45 +28,44 @@ plus_branch="$1"
 base_branch="$2"
 
 from=initial
-from=pack #TODO
 case "$from" in
         initial)
                 ;&
                 
-        grind_plus)
-        	echo -e "${Y}grind plus${Z}"
-        	switch_branch "$plus_branch"	
-        	pushd oewn-tool >/dev/null || exit
-		./run_grind_plus.sh
-		popd >/dev/null || exit
+        grind|grind_plus)
+                echo -e "${Y}grind plus${Z}"
+                switch_branch "$plus_branch"
+                pushd oewn-tool >/dev/null || exit
+                ./run_grind_plus.sh
+                popd >/dev/null || exit
                 ;&
         grind_base) 
-        	echo -e "${Y}grind base${Z}"
-        	switch_branch "$base_branch"	
-        	pushd oewn-tool >/dev/null || exit
-		./run_grind_base.sh
-		popd >/dev/null || exit
+                echo -e "${Y}grind base${Z}"
+                switch_branch "$base_branch"
+                pushd oewn-tool >/dev/null || exit
+                ./run_grind_base.sh
+                popd >/dev/null || exit
                 ;&
            
-        nids_plus)  
-		echo -e "${Y}nids plus${Z}"
-        	switch_branch "$plus_branch"	
-        	pushd oewn-tool >/dev/null || exit
-		./run_nids_plus.sh
-		popd >/dev/null || exit
-		;&
+        nids|nids_plus)  
+                echo -e "${Y}nids plus${Z}"
+                switch_branch "$plus_branch"
+                pushd oewn-tool >/dev/null || exit
+                ./run_nids_plus.sh
+                popd >/dev/null || exit
+                ;&
         nids_base)  
-		echo -e "${Y}nids base${Z}"
-        	switch_branch "$base_branch"	
-        	pushd oewn-tool >/dev/null || exit
-		./run_nids_base.sh
-		popd >/dev/null || exit
-		;&
+                echo -e "${Y}nids base${Z}"
+                switch_branch "$base_branch"
+                pushd oewn-tool >/dev/null || exit
+                ./run_nids_base.sh
+                popd >/dev/null || exit
+                ;&
 
         pack) ./pack_all.sh
                 ;&
 
-        load_sqlite) ./load_sqlite.sh
+        load|load_sqlite) ./load_sqlite.sh
                 ;&
 
         load_mysql) ./load_mysql.sh
