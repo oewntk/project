@@ -12,22 +12,33 @@ on_err() {
 }
 trap on_err ERR
 
+# A R G S
+
+plus_branch="$1"
+base_branch="$2"
+from="$3"
+if [ -z "$from" ]; then
+  from='initial'
+  fi
+
+# S O U R C E S
+
 source define_confirm.sh
+
+# F U N C T I O N S
 
 function switch_branch() {
 	GITDIR="${OEWN_FORK}"
 	local branch="$1"
 	echo -e "Switching to ${bY}${K}${branch}${Z} branch."
-        confirm_or_exit "Are you sure you want to use this branch"
-       	pushd "$GITDIR" >/dev/null || exit
+  #confirm_or_exit "Are you sure you want to use this branch"
+  pushd "$GITDIR" >/dev/null || exit
 	git checkout "$branch"
 	popd >/dev/null || exit
 }
 
-plus_branch="$1"
-base_branch="$2"
+# MAIN
 
-from=initial
 case "$from" in
         initial)
                 ;&
