@@ -74,14 +74,14 @@ case "$from" in
                 popd >/dev/null || exit
                 ;&
 
-        pack|packbase)
+        pack|pack_base)
                 echo -e "${Y}packbase${Z}"
                 pushd oewn-tool >/dev/null || exit
                 ./pack_base_all.sh "$@"
                  popd >/dev/null || exit
                 ;&
 
-        packplus)
+        pack_plus)
                 echo -e "${Y}packplus${Z}"
                 pushd oewn-tool >/dev/null || exit
                 ./pack_plus_all.sh "$@"
