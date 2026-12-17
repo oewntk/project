@@ -74,11 +74,18 @@ case "$from" in
                 popd >/dev/null || exit
                 ;&
 
-        pack)
-                echo -e "${Y}pack${Z}"
-                pushd oewn-tool >/dev/null
-                ./pack_all.sh
-                popd >/dev/null
+        pack|packbase)
+                echo -e "${Y}packbase${Z}"
+                pushd oewn-tool >/dev/null || exit
+                ./pack_base_all.sh "$@"
+                 popd >/dev/null || exit
+                ;&
+
+        packplus)
+                echo -e "${Y}packplus${Z}"
+                pushd oewn-tool >/dev/null || exit
+                ./pack_plus_all.sh "$@"
+                 popd >/dev/null || exit
                 ;&
 
         load|load_sqlite) ./load_sqlite.sh
