@@ -12,9 +12,10 @@ source define_confirm.sh
 # O E W N
 
 if confirm "Are you sure you want to load OEWN-${TAG} to MySql? "; then
-pushd oewn-tool >/dev/null || exit
-./load_mysql.sh
-popd >/dev/null || exit
+  pushd oewn-tool >/dev/null || exit
+  ./load_mysql.sh
+  popd >/dev/null || exit
+fi
 
 # W N 3 1
 
