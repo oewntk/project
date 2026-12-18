@@ -53,9 +53,19 @@ Design is modular: modules do not depend on each other except model and chains. 
 -   [jwix](http://github.com/oewntk/jwix) : Java WordNet Extended Interface
 -   [jwixuse](http://github.com/oewntk/jwixuse) : Java WordNet Extended Interface, API layer
 
-## Data
+
+## Data on HuggingFace
+
+-   OEWN data in [WNDB](https://huggingface.co/buckets/x-englishwordnet/wndb) format
+-   OEWN data in [JSON](https://huggingface.co/buckets/x-englishwordnet/json) format
+-   OEWN data in [Sqlite3](https://huggingface.co/buckets/x-englishwordnet/sqlite) format
+-   OEWN data in [MySQL](https://huggingface.co/buckets/x-englishwordnet/mysql) format
+-   OEWN data in [YAML](https://huggingface.co/buckets/x-englishwordnet/yaml) format
+
+## Data on GitHub
 
 -   OEWN data in [WNDB](http://github.com/x-englishwordnet/wndb/) format
 -   OEWN data in [JSON](http://github.com/x-englishwordnet/json) format
 -   OEWN data in [Sqlite3](http://github.com/x-englishwordnet/sqlite) format
 -   OEWN data in [MySQL](http://github.com/x-englishwordnet/mysql) format
+-   OEWN data in [YAML](http://github.com/x-englishwordnet/yaml) format
